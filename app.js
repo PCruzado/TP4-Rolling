@@ -2,16 +2,14 @@
 // EJERCICIO 1: NÚMERO MÁGICO
 // =================================================================
 
-// Usamos una función anónima autoejecutable para aislar el scope
 (function() {
-    // Declaramos las variables del juego 1
+
     let numeroMagico = 0;
     const formularioJuego = document.getElementById('seccionJuego');
     const inputNumero = document.getElementById('inputNumero');
     const btnComenzar = document.getElementById('btnComenzar');
     const btnEnviar = document.getElementById('btnEnviar');
 
-    // Agregamos los "escuchadores de eventos"
     btnComenzar.addEventListener('click', comenzarJuego);
     btnEnviar.addEventListener('click', verificarNumero);
 
@@ -26,7 +24,7 @@
         const numeroUsuario = parseInt(inputNumero.value);
         if(numeroUsuario === numeroMagico){
             alert('🎉 ¡Felicitaciones! ¡Adivinaste el número mágico! 🎉');
-            // Reiniciamos el juego
+
             formularioJuego.className = 'd-none';
             btnComenzar.className = 'btn btn-primary w-100';
             inputNumero.value = '';
@@ -38,16 +36,14 @@
             alert('Por favor, ingresa un número válido.');
         }
     }
-})(); // Los paréntesis finales hacen que la función se ejecute sola
+})();
 
 
 // =================================================================
 // EJERCICIO 2: GENERACIONES
 // =================================================================
 
-// Aislamos el scope para el segundo ejercicio
 (function() {
-    // Definimos la CLASE dentro de este scope para que no sea global
     class Persona {
         constructor(nombre, edad, dni, sexo, peso, altura, anioNacimiento) {
             this.nombre = nombre;
@@ -86,15 +82,12 @@
         }
     }
 
-    // Obtenemos el formulario
     const formGeneraciones = document.getElementById('formGeneraciones');
 
-    // Agregamos el evento 'submit' al formulario
     formGeneraciones.addEventListener('submit', function(event) {
-        // Prevenimos que la página se recargue al enviar el formulario
+
         event.preventDefault(); 
         
-        // Obtenemos los valores de los inputs
         const nombre = document.getElementById('nombre').value;
         const edad = parseInt(document.getElementById('edad').value);
         const dni = document.getElementById('dni').value;
@@ -103,15 +96,12 @@
         const altura = parseFloat(document.getElementById('altura').value);
         const anioNacimiento = parseInt(document.getElementById('anioNacimiento').value);
         
-        // Creamos una nueva instancia (un nuevo objeto) de la clase Persona
         const nuevaPersona = new Persona(nombre, edad, dni, sexo, peso, altura, anioNacimiento);
         
-        // Usamos los métodos del objeto creado
         nuevaPersona.mostrarDatos();
         nuevaPersona.mostrarGeneracion();
         nuevaPersona.esMayorDeEdad();
 
-        // Limpiamos el formulario
         formGeneraciones.reset();
     });
 })();
@@ -121,44 +111,37 @@
 // =================================================================
 
 (function() {
-    // 1. Seleccionamos los elementos del DOM que vamos a usar
+
     const inputTarea = document.getElementById('inputTarea');
     const btnAgregarTarea = document.getElementById('btnAgregarTarea');
     const listaTareas = document.getElementById('listaTareas');
 
-    // 2. Agregamos el evento al botón "Agregar"
     btnAgregarTarea.addEventListener('click', agregarTarea);
 
-    // Función para agregar una nueva tarea
     function agregarTarea() {
-        const textoTarea = inputTarea.value.trim(); // Obtenemos el texto y quitamos espacios en blanco
+        const textoTarea = inputTarea.value.trim();
 
-        // Verificamos que el input no esté vacío
         if (textoTarea === '') {
             alert('Por favor, escribe una tarea.');
-            return; // Detenemos la función si no hay texto
+            return; 
         }
 
-        // 3. Creamos los nuevos elementos HTML desde JavaScript
         const nuevaTarea = document.createElement('li');
         nuevaTarea.className = 'list-group-item d-flex justify-content-between align-items-center bg-dark text-white';
-        nuevaTarea.textContent = textoTarea; // Le ponemos el texto del input
+        nuevaTarea.textContent = textoTarea; 
 
         const botonEliminar = document.createElement('button');
         botonEliminar.className = 'btn btn-danger btn-sm';
         botonEliminar.textContent = 'Eliminar';
 
-        // 4. Agregamos el evento al botón de eliminar
         botonEliminar.addEventListener('click', function() {
-            // this.parentElement se refiere al 'li' que contiene al botón
+
             this.parentElement.remove(); 
         });
 
-        // 5. Unimos todo y lo mostramos en la página
-        nuevaTarea.appendChild(botonEliminar); // Metemos el botón dentro del 'li'
-        listaTareas.appendChild(nuevaTarea);   // Metemos el 'li' completo dentro del 'ul'
+        nuevaTarea.appendChild(botonEliminar);
+        listaTareas.appendChild(nuevaTarea);   
 
-        // 6. Limpiamos el input para la siguiente tarea
         inputTarea.value = '';
     }
 })();
@@ -168,40 +151,169 @@
 // =================================================================
 
 (function() {
-    // Función para actualizar el reloj
+
     function actualizarReloj() {
-        // 1. Creamos un objeto Date para obtener la fecha y hora actual
+
         const ahora = new Date();
 
-        // 2. Formateamos la fecha
+
         const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
         const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
         const fechaFormateada = `${dias[ahora.getDay()]}, ${ahora.getDate()} de ${meses[ahora.getMonth()]} de ${ahora.getFullYear()}`;
 
-        // 3. Formateamos la hora
+
         let horas = ahora.getHours();
         let minutos = ahora.getMinutes();
         let segundos = ahora.getSeconds();
         const ampm = horas >= 12 ? 'PM' : 'AM';
 
-        // Convertir a formato de 12 horas
-        horas = horas % 12;
-        horas = horas ? horas : 12; // La hora '0' debe ser '12'
 
-        // Añadir un cero a la izquierda si es necesario (para que no se vea 9:5:3 sino 09:05:03)
+        horas = horas % 12;
+        horas = horas ? horas : 12; 
+
         minutos = minutos < 10 ? '0' + minutos : minutos;
         segundos = segundos < 10 ? '0' + segundos : segundos;
         
         const horaFormateada = `${horas}:${minutos}:${segundos} ${ampm}`;
 
-        // 4. Actualizamos el HTML
         document.getElementById('fecha').textContent = fechaFormateada;
         document.getElementById('hora').textContent = horaFormateada;
     }
 
-    // 5. Llamamos a la función cada segundo
     setInterval(actualizarReloj, 1000);
 
-    // Llamamos a la función una vez al cargar la página para que no haya un segundo de retraso
     actualizarReloj(); 
+})();
+
+// =================================================================
+// EJERCICIO 5: CRONÓMETRO
+// =================================================================
+
+(function() {
+
+    const display = document.getElementById('cronometro');
+    const btnIniciar = document.getElementById('btnIniciar');
+    const btnPausar = document.getElementById('btnPausar');
+    const btnReset = document.getElementById('btnReset');
+
+    
+    let intervalo;            
+    let tiempoInicial = 0;
+    let tiempoTranscurrido = 0;
+    let corriendo = false;     
+
+    function iniciar() {
+        if (!corriendo) {
+            corriendo = true;
+            tiempoInicial = Date.now() - tiempoTranscurrido;
+            intervalo = setInterval(actualizarTiempo, 10); 
+        }
+    }
+
+    function pausar() {
+        if (corriendo) {
+            corriendo = false;
+            clearInterval(intervalo);
+        }
+    }
+
+    function reset() {
+        corriendo = false;
+        clearInterval(intervalo);
+        tiempoTranscurrido = 0;
+        tiempoInicial = 0;
+        display.textContent = '00:00:00'; 
+    }
+
+    function actualizarTiempo() {
+
+        tiempoTranscurrido = Date.now() - tiempoInicial;
+
+        let milisegundos = Math.floor((tiempoTranscurrido % 1000) / 10);
+        let segundos = Math.floor((tiempoTranscurrido / 1000) % 60);
+        let minutos = Math.floor((tiempoTranscurrido / (1000 * 60)) % 60);
+
+        minutos = minutos < 10 ? '0' + minutos : minutos;
+        segundos = segundos < 10 ? '0' + segundos : segundos;
+        milisegundos = milisegundos < 10 ? '0' + milisegundos : milisegundos;
+
+        display.textContent = `${minutos}:${segundos}:${milisegundos}`;
+    }
+
+    btnIniciar.addEventListener('click', iniciar);
+    btnPausar.addEventListener('click', pausar);
+    btnReset.addEventListener('click', reset);
+})();
+
+// =================================================================
+// EJERCICIO 6: TEMPORIZADOR
+// =================================================================
+
+(function() {
+
+    const display = document.getElementById('temporizador');
+    const inputTiempo = document.getElementById('inputTiempo');
+    const btnIniciar = document.getElementById('btnIniciarTemp');
+    const btnPausar = document.getElementById('btnPausarTemp');
+    const btnReset = document.getElementById('btnResetTemp');
+
+    let intervalo;
+    let tiempoRestante = 0;
+    let corriendo = false;
+
+
+    function iniciar() {
+        if (corriendo) return;
+
+        if (tiempoRestante === 0) {
+            const minutos = parseInt(inputTiempo.value);
+            if (isNaN(minutos) || minutos <= 0) {
+                alert('Por favor, ingresa un número de minutos válido.');
+                return;
+            }
+            tiempoRestante = minutos * 60; 
+        }
+
+        corriendo = true;
+        intervalo = setInterval(actualizarTemporizador, 1000); 
+    }
+
+    function pausar() {
+        if (!corriendo) return; 
+        corriendo = false;
+        clearInterval(intervalo);
+    }
+
+    function reset() {
+        clearInterval(intervalo);
+        corriendo = false;
+        tiempoRestante = 0;
+        display.textContent = '00:00';
+        inputTiempo.value = ''; 
+    }
+
+    function actualizarTemporizador() {
+        if (tiempoRestante <= 0) {
+            reset();
+            alert('¡Tiempo terminado! 🎉');
+            return;
+        }
+
+        tiempoRestante--;
+
+
+        const minutos = Math.floor(tiempoRestante / 60);
+        const segundos = tiempoRestante % 60;
+
+
+        const minutosFormateados = minutos < 10 ? '0' + minutos : minutos;
+        const segundosFormateados = segundos < 10 ? '0' + segundos : segundos;
+        
+        display.textContent = `${minutosFormateados}:${segundosFormateados}`;
+    }
+
+    btnIniciar.addEventListener('click', iniciar);
+    btnPausar.addEventListener('click', pausar);
+    btnReset.addEventListener('click', reset);
+
 })();
